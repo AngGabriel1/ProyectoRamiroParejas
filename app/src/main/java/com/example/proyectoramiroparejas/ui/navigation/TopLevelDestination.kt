@@ -1,2 +1,11 @@
 package com.example.proyectoramiroparejas.ui.navigation
 
+import androidx.annotation.StringRes
+import androidx.navigation3.runtime.NavKey
+import com.example.proyectoramiroparejas.R
+
+enum class TopLevelDestination(val key: NavKey, @StringRes val label: Int, val icon: ImageVector) {
+    TEAM(MyPokemon, R.string.nav_team, Icons.Outlined.CatchingPokemon),
+    TRAINERS(Trainers, R.string.nav_trainers, Icons.Outlined.Groups),
+    PROFILE(Profile, R.string.nav_profile, Icons.Outlined.Person),
+}
