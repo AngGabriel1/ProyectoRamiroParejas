@@ -2,11 +2,11 @@ package com.example.proyectoramiroparejas.data.repository
 
 import com.example.proyectoramiroparejas.data.ApiResult
 import com.example.proyectoramiroparejas.data.local.TokenManager
-import com.example.proyectoramiroparejas.data.remote.PokeApiService
 import com.example.proyectoramiroparejas.data.remote.dto.LoginRequest
 import com.example.proyectoramiroparejas.data.remote.dto.RegisterRequest
 import com.example.proyectoramiroparejas.data.remote.dto.TrainerDto
 import com.example.proyectoramiroparejas.data.safeApiCall
+import com.example.proyectoramiroparejas.di.PokeApiService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

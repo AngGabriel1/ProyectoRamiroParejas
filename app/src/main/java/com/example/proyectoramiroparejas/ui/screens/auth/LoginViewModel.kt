@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModelProvider
 import com.example.proyectoramiroparejas.PokeTrainerApp
+import com.example.proyectoramiroparejas.data.ApiResult
 
 data class LoginUiState(
     val email: String = "",

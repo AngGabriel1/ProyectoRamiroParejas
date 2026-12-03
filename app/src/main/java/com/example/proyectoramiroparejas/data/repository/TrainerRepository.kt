@@ -1,8 +1,8 @@
 package com.example.proyectoramiroparejas.data.repository
 
-import com.example.proyectoramiroparejas.data.remote.PokeApiService
 import com.example.proyectoramiroparejas.data.remote.dto.UpdateTrainerRequest
 import com.example.proyectoramiroparejas.data.safeApiCall
+import com.example.proyectoramiroparejas.di.PokeApiService
 
 class TrainerRepository(private val api: PokeApiService) {
     suspend fun getTrainers(page: Int = 1) = safeApiCall { api.getTrainers(page) }

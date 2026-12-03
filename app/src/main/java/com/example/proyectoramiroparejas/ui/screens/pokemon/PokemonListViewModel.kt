@@ -17,6 +17,8 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
 import com.example.proyectoramiroparejas.PokeTrainerApp
+import com.example.proyectoramiroparejas.data.ApiResult
+import com.example.proyectoramiroparejas.ui.UiState
 import kotlinx.coroutines.flow.update
 
 class PokemonListViewModel  ( private val repository: PokemonRepository) : ViewModel()
