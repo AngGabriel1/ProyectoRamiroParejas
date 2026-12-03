@@ -15,14 +15,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.proyectoramiroparejas.PokeTrainerApp
 import com.example.proyectoramiroparejas.data.ApiResult
 
-data class LoginUiState(
-    val email: String = "",
-    val password: String = "",
-    val isLoading: Boolean = false,
-    val errorMessage: String? = null,
-    val fieldErrors: Map<String, String> = emptyMap(),
-    val isLoggedIn: Boolean = false,
-)
+
 class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
