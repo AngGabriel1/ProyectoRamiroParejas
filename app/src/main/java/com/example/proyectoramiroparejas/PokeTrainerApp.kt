@@ -1,9 +1,13 @@
 package com.example.proyectoramiroparejas
 
 import android.app.Application
+import com.example.proyectoramiroparejas.di.AppContainer
 
-class PokeTrainerApp(val container: Any) : Application() {
+class PokeTrainerApp : Application() {
+    lateinit var container: AppContainer
+
     override fun onCreate() {
         super.onCreate()
+        container = AppContainer(this)
     }
 }
