@@ -27,6 +27,4 @@ class Navigator(private val backStack: NavBackStack<NavKey>) {
         backStack.add(MyPokemon)
         if (tab.key != MyPokemon) backStack.add(tab.key)
     }
-
-    private fun add(key: Any) {}
 }
