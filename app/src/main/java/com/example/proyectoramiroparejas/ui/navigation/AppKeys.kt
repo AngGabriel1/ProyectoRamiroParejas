@@ -1,7 +1,6 @@
 package com.example.proyectoramiroparejas.ui.navigation
 
-
-import androidx.annotation.NavigationRes
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -20,22 +19,16 @@ data object MyPokemon : NavKey
 data object CreatePokemon : NavKey
 
 @Serializable
-data class PokemonDetail(
-    val id: Int
-) : NavKey
+data class PokemonDetail(val id: Int) : NavKey
 
 @Serializable
-data class EditPokemon(
-    val id: Int
-) : NavKey
+data class EditPokemon(val id: Int) : NavKey
 
 @Serializable
 data object Trainers : NavKey
 
 @Serializable
-data class TrainerDetail(
-    val id: Int
-) : NavKey
+data class TrainerDetail(val id: Int) : NavKey
 
 @Serializable
 data object Profile : NavKey
