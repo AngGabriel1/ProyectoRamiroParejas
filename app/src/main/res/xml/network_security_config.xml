@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        Solo para Laravel local. Con https://pokeapi.uttics.com NO se necesita
+        (HTTPS funciona sin esta excepción).
+        - Emulador de Android Studio: 10.0.2.2
+        - Teléfono físico: descomenta la línea de abajo y pon la IP real de tu PC.
+    -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- <domain includeSubdomains="false">192.168.1.50</domain> -->
+    </domain-config>
+</network-security-config>

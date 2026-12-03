@@ -1,13 +1,36 @@
 package com.example.proyectoramiroparejas.data.remote
 
-import com.example.proyectoramiroparejas.data.remote.dto.*
-import retrofit2.http.*
+import com.example.proyectoramiroparejas.data.remote.dto.AuthResponse
+import com.example.proyectoramiroparejas.data.remote.dto.DataResponse
+import com.example.proyectoramiroparejas.data.remote.dto.LoginRequest
+import com.example.proyectoramiroparejas.data.remote.dto.MessageResponse
+import com.example.proyectoramiroparejas.data.remote.dto.PageResponse
+import com.example.proyectoramiroparejas.data.remote.dto.PokemonDto
+import com.example.proyectoramiroparejas.data.remote.dto.RegisterRequest
+import com.example.proyectoramiroparejas.data.remote.dto.StorePokemonRequest
+import com.example.proyectoramiroparejas.data.remote.dto.TrainerDto
+import com.example.proyectoramiroparejas.data.remote.dto.UpdatePokemonRequest
+import com.example.proyectoramiroparejas.data.remote.dto.UpdateTrainerRequest
+import retrofit2.http.Body
+import retrofit2.http.DELETE
+import retrofit2.http.GET
+import retrofit2.http.PATCH
+import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
 
+/**
+ * Los 12 endpoints de la PokéAPI.
+ * Las rutas son relativas a BASE_URL (https://pokeapi.uttics.com/api/) y van SIN "/" inicial.
+ */
 interface PokeApiService {
+
+    // ---- Autenticación ----
     @POST("register") suspend fun register(@Body body: RegisterRequest): AuthResponse
     @POST("login")    suspend fun login(@Body body: LoginRequest): AuthResponse
     @POST("logout")   suspend fun logout(): MessageResponse
 
+    // ---- Entrenadores ----
     @GET("trainers")
     suspend fun getTrainers(@Query("page") page: Int = 1): PageResponse<TrainerDto>
 
@@ -20,6 +43,7 @@ interface PokeApiService {
     @DELETE("trainers/{id}")
     suspend fun deleteTrainer(@Path("id") id: Int): MessageResponse
 
+    // ---- Pokémon ----
     @GET("pokemons")
     suspend fun getMyPokemon(@Query("page") page: Int = 1): PageResponse<PokemonDto>
 
