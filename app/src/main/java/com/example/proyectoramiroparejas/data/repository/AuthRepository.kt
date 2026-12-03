@@ -25,7 +25,6 @@ class AuthRepository (
             is ApiResult.Error -> result
         }
     }
-
     suspend fun register(request: RegisterRequest): ApiResult<TrainerDto> {
         val result = safeApiCall { api.register(request) }
         if (result is ApiResult.Success) {
@@ -36,7 +35,6 @@ class AuthRepository (
             is ApiResult.Error -> result
         }
     }
-
     suspend fun logout() {
         safeApiCall { api.logout() }
         tokenManager.clear()
