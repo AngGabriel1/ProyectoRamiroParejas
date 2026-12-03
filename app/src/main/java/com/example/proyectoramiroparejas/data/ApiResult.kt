@@ -21,7 +21,7 @@ suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> = try {
     val parsed = runCatching { Gson().fromJson(body, ApiErrorResponse::class.java) }.getOrNull()
     val message = when (e.code()) {
         401 -> parsed?.message ?: "Sesión expirada, inicia sesión de nuevo"
-        403 -> "No tienes permiso para esta acción"
+        403 -> "No tienes permiso para esta accion"
         404 -> "Recurso no encontrado"
         422 -> parsed?.message ?: "Revisa los datos del formulario"
         429 -> "Demasiados intentos, espera un minuto"

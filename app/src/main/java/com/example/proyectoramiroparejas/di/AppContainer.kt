@@ -1,37 +1,26 @@
 package com.example.proyectoramiroparejas.di
 
-import com.example.proyectoramiroparejas.data.remote.dto.*
-import retrofit2.http.*
+import android.content.Context
+import com.example.proyectoramiroparejas.data.local.TokenManager
+import com.example.proyectoramiroparejas.data.remote.AuthRepository
+import com.example.proyectoramiroparejas.data.remote.PokeApiService
+import com.example.proyectoramiroparejas.data.repository.PokemonRepository
+import com.example.proyectoramiroparejas.data.repository.TrainerRepository
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 
-interface PokeApiService {
-    @POST("register") suspend fun register(@Body body: RegisterRequest): AuthResponse
-    @POST("login")    suspend fun login(@Body body: LoginRequest): AuthResponse
-    @POST("logout")   suspend fun logout(): MessageResponse
+class AppContainer(context: Context) {
+    val tokenManager = TokenManager(context)
 
-    @GET("trainers")
-    suspend fun getTrainers(@Query("page") page: Int = 1): PageResponse<TrainerDto>
+    private val api: PokeApiService = Retrofit.Builder()
+        .baseUrl("https://pokeapi.uttics.com/api/")
+        .client(OkHttpClient.Builder().build())
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+        .create(PokeApiService::class.java)
 
-    @GET("trainers/{id}")
-    suspend fun getTrainer(@Path("id") id: Int): DataResponse<TrainerDto>
-
-    @PATCH("trainers/{id}")
-    suspend fun updateTrainer(@Path("id") id: Int, @Body body: UpdateTrainerRequest): DataResponse<TrainerDto>
-
-    @DELETE("trainers/{id}")
-    suspend fun deleteTrainer(@Path("id") id: Int): MessageResponse
-
-    @GET("pokemons")
-    suspend fun getMyPokemon(@Query("page") page: Int = 1): PageResponse<PokemonDto>
-
-    @POST("pokemons")
-    suspend fun createPokemon(@Body body: StorePokemonRequest): DataResponse<PokemonDto>
-
-    @GET("pokemons/{id}")
-    suspend fun getPokemon(@Path("id") id: Int): DataResponse<PokemonDto>
-
-    @PATCH("pokemons/{id}")
-    suspend fun updatePokemon(@Path("id") id: Int, @Body body: UpdatePokemonRequest): DataResponse<PokemonDto>
-
-    @DELETE("pokemons/{id}")
-    suspend fun deletePokemon(@Path("id") id: Int): MessageResponse
+    val authRepository = AuthRepository(api, tokenManager)
+    val trainerRepository = TrainerRepository(api)
+    val pokemonRepository = PokemonRepository(api)
 }

@@ -5,15 +5,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.proyectoramiroparejas.data.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModelProvider
-import com.example.proyectoramiroparejas.PokeTrainerApp
 import com.example.proyectoramiroparejas.data.ApiResult
+import com.example.proyectoramiroparejas.data.remote.AuthRepository
+import com.example.proyectoramiroparejas.di.PokeTrainerApp
 
 data class LoginUiState(
     val email: String = "",

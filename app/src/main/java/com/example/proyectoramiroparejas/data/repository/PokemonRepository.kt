@@ -4,7 +4,7 @@ import com.example.proyectoramiroparejas.data.ApiResult
 import com.example.proyectoramiroparejas.data.remote.dto.StorePokemonRequest
 import com.example.proyectoramiroparejas.data.remote.dto.UpdatePokemonRequest
 import com.example.proyectoramiroparejas.data.safeApiCall
-import com.example.proyectoramiroparejas.di.PokeApiService
+import com.example.proyectoramiroparejas.data.remote.PokeApiService
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow

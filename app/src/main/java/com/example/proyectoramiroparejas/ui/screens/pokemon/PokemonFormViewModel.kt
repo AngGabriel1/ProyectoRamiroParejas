@@ -5,12 +5,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.proyectoramiroparejas.PokeTrainerApp
 import com.example.proyectoramiroparejas.data.ApiResult
 import com.example.proyectoramiroparejas.data.remote.dto.PokemonDto
 import com.example.proyectoramiroparejas.data.remote.dto.StorePokemonRequest
 import com.example.proyectoramiroparejas.data.remote.dto.UpdatePokemonRequest
 import com.example.proyectoramiroparejas.data.repository.PokemonRepository
+import com.example.proyectoramiroparejas.di.PokeTrainerApp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

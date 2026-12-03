@@ -15,12 +15,21 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.example.proyectoramiroparejas.di.AppCointainer
+import com.example.proyectoramiroparejas.di.AppContainer
 import com.example.proyectoramiroparejas.ui.components.PokeTrainerNavigationBar
 // Cuando crees las pantallas reales, importa aquí cada una desde su paquete
 // (ui.screens.splash.SplashScreen, ui.screens.auth.LoginScreen, etc.)
 // y borra PlaceholderScreens.kt.
-
+import com.example.proyectoramiroparejas.ui.screens.auth.RegisterScreen
+import com.example.proyectoramiroparejas.ui.screens.auth.LoginScreen
+import com.example.proyectoramiroparejas.ui.screens.pokemon.PokemonDetailScreen
+import com.example.proyectoramiroparejas.ui.screens.pokemon.PokemonFormScreen
+import com.example.proyectoramiroparejas.ui.screens.pokemon.PokemonListScreen
+import com.example.proyectoramiroparejas.ui.screens.profile.ProfileScreen
+import com.example.proyectoramiroparejas.ui.screens.splash.SplashScreen
+import com.example.proyectoramiroparejas.ui.screens.trainers.TrainerDetailScreen
+import com.example.proyectoramiroparejas.ui.screens.trainers.TrainerListScreen
+// deje las clases de las pantallas ya creadas para que pudiera checar lo que ando haciendo jaja
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
     val backStack = rememberNavBackStack(Splash)          // sobrevive a rotación y muerte del proceso
