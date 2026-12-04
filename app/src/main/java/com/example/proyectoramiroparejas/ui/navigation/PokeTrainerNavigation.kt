@@ -129,3 +129,8 @@ fun PokeTrainerNavigation(container: AppContainer) {
         )
     }
 }
+
+@Composable
+fun LoginScreen(onLoggedIn: () -> Unit, onRegisterClick: () -> Unit) {
+    TODO("Not yet implemented")
+}
