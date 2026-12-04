@@ -32,7 +32,7 @@ import com.example.proyectoramiroparejas.ui.screens.trainers.TrainerListScreen
 // deje las clases de las pantallas ya creadas para que pudiera checar lo que ando haciendo jaja
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
-    val backStack = rememberNavBackStack(Splash)          // sobrevive a rotación y muerte del proceso
+    val backStack = rememberNavBackStack(MyPokemon)          // sobrevive a rotación y muerte del proceso
     val navigator = remember(backStack) { Navigator(backStack) }
     val activity = LocalActivity.current
 
