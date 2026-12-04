@@ -56,4 +56,40 @@
     <string name="trainers_retry">Reintentar</string>
     <string name="trainers_empty">Aún no hay entrenadores registrados</string>
     <string name="trainers_no_results">Sin resultados para tu búsqueda</string>
+
+    <!-- Detalle Pokemon -->
+    <string name="detail_back">Volver</string>
+    <string name="detail_back_button">Volver</string>
+    <string name="detail_edit">Editar</string>
+    <string name="detail_release">Liberar</string>
+    <string name="detail_cancel">Cancelar</string>
+    <string name="detail_release_title">¿Liberar a %1$s?</string>
+    <string name="detail_release_text">%1$s dejará tu equipo. Esta acción no se puede deshacer.</string>
+    <string name="detail_level">Nivel</string>
+    <string name="detail_level_value">%1$d / 100</string>
+    <string name="detail_trainer">Entrenador</string>
+    <string name="detail_region">Región</string>
+    <string name="detail_captured">Capturado</string>
+    <string name="detail_unknown">—</string>
+    <string name="detail_sprite_desc">Imagen de %1$s</string>
+    <string name="detail_error_gone">Este Pokémon ya no existe</string>
+    <string name="detail_retry">Reintentar</string>
+    <string name="detail_type_fire">Fuego</string>
+    <string name="detail_type_water">Agua</string>
+    <string name="detail_type_grass">Planta</string>
+    <string name="detail_type_electric">Eléctrico</string>
+    <string name="detail_type_poison">Veneno</string>
+    <string name="detail_type_normal">Normal</string>
+    <string name="detail_type_psychic">Psíquico</string>
+    <string name="detail_type_ice">Hielo</string>
+    <string name="detail_type_fighting">Lucha</string>
+    <string name="detail_type_ground">Tierra</string>
+    <string name="detail_type_flying">Volador</string>
+    <string name="detail_type_bug">Bicho</string>
+    <string name="detail_type_rock">Roca</string>
+    <string name="detail_type_ghost">Fantasma</string>
+    <string name="detail_type_dragon">Dragón</string>
+    <string name="detail_type_dark">Siniestro</string>
+    <string name="detail_type_steel">Acero</string>
+    <string name="detail_type_fairy">Hada</string>
 </resources>
