@@ -19,7 +19,11 @@ class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
             .header("Accept", "application/json")
             .apply { if (!token.isNullOrBlank()) header("Authorization", "Bearer $token") }
             .build()
-        return chain.proceed(request)
+        val response = chain.proceed(request)
+        if (response.code == 401 && !request.url.encodedPath.endsWith("login")) {
+            runBlocking { tokenManager.clear() }
+        }
+        return response
     }
 }
 

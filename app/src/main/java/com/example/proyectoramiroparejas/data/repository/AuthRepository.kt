@@ -14,7 +14,7 @@ class AuthRepository (
     private val api: PokeApiService,
     private val tokenManager: TokenManager
 ){
-    val isLoggedIn: Flow<Boolean> = tokenManager.token.map { it != null }
+    val isLoggedIn: Flow<Boolean> = tokenManager.token.map { !it.isNullOrBlank()}
     suspend fun login(email: String, password: String): ApiResult<TrainerDto> {
         val result = safeApiCall { api.login(LoginRequest(email, password)) }
         if (result is ApiResult.Success) {
