@@ -2,6 +2,7 @@ package com.example.proyectoramiroparejas.data.remote
 
 import com.example.proyectoramiroparejas.BuildConfig
 import com.example.proyectoramiroparejas.data.local.TokenManager
+import com.example.proyectoramiroparejas.data.remote.PokeApiService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
