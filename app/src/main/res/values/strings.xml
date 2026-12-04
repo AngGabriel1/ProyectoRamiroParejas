@@ -92,4 +92,11 @@
     <string name="detail_type_dark">Siniestro</string>
     <string name="detail_type_steel">Acero</string>
     <string name="detail_type_fairy">Hada</string>
+
+    <!-- Liberar Pokemon -->
+    <string name="release_title">¿Liberar a %1$s?</string>
+    <string name="release_text">%1$s dejará tu equipo. Esta acción no se puede deshacer.</string>
+    <string name="release_confirm">Liberar</string>
+    <string name="release_cancel">Cancelar</string>
+    <string name="release_swipe_desc">Liberar Pokémon</string>
 </resources>
