@@ -6,11 +6,14 @@ plugins {
 
 android {
     namespace = "com.example.proyectoramiroparejas"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37 // lo cambie a 37 para probarlo cuando lo uses lo quita los comentarios del tuyo y pon en comentario el mio
+//    android {
+//        namespace = "com.example.proyectoramiroparejas"
+//        compileSdk {
+//            version = release(36) {
+//                minorApiLevel = 1
+//            }
+//        }
 
     defaultConfig {
         applicationId = "com.example.proyectoramiroparejas"

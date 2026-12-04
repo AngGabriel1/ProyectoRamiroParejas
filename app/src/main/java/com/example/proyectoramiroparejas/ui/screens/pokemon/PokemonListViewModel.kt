@@ -16,8 +16,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
-import com.example.proyectoramiroparejas.PokeTrainerApp
 import com.example.proyectoramiroparejas.data.ApiResult
+import com.example.proyectoramiroparejas.di.PokeTrainerApp
 import com.example.proyectoramiroparejas.ui.UiState
 import kotlinx.coroutines.flow.update
 
@@ -43,13 +43,13 @@ class PokemonListViewModel  ( private val repository: PokemonRepository) : ViewM
         viewModelScope.launch {
             _uiState.value = UiState.Loading
             _uiState.value = when (val result = repository.getMyPokemon()) {
-                is ApiResult.Success -> UiState.Success(result.data.data
-                is ApiResult.Error -> UiState.Error(result.message, result.code))
+                is ApiResult.Success -> UiState.Success(result.data.data)
+                is ApiResult.Error -> UiState.Error(result.message, result.code)
             }
         }
     }
 
-    fun release(pokemon: `x`) {
+    fun release(pokemon: `PokemonDto`) {
         viewModelScope.launch {
             when (val result = repository.delete(pokemon.id)) {
                 is ApiResult.Success -> _messages.emit("${pokemon.nombre} fue liberado")

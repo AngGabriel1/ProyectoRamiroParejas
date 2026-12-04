@@ -1,8 +1,7 @@
-package com.example.proyectoramiroparejas
+package com.example.proyectoramiroparejas.di
 
 import android.app.Application
 import com.example.proyectoramiroparejas.di.AppContainer
-
 class PokeTrainerApp : Application() {
     lateinit var container: AppContainer
 

@@ -4,12 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.proyectoramiroparejas.PokeTrainerApp
-import com.example.proyectoramiroparejas.data.repository.AuthRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import androidx.lifecycle.ViewModelProvider
+import com.example.proyectoramiroparejas.data.remote.AuthRepository
+import com.example.proyectoramiroparejas.di.PokeTrainerApp
 
 class SplashViewModel (authRepository: AuthRepository) : ViewModel(){
     val isLoggedIn: StateFlow<Boolean?> = authRepository.isLoggedIn.stateIn(
