@@ -357,5 +357,34 @@ private fun CreatePokemonFormPreview() {
             onNivelChange = {},
             onSubmit = {}
         )
+
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun EditPokemonFormPreview() {
+    PokeTrainerTheme {
+        PokemonFormContent(
+            state = PokemonFormUiState(
+                nombre = "Ivysaur",
+                tipo = "grass,poison",
+                nivel = 16,
+                original = com.example.proyectoramiroparejas.data.remote.dto.PokemonDto(
+                    id = 1,
+                    userId = 1,
+                    nombre = "Bulbasaur",
+                    tipo = "grass,poison",
+                    nivel = 5,
+                    spriteUrl = null
+                )
+            ),
+            snackbarHostState = remember { SnackbarHostState() },
+            onBack = {},
+            onNombreChange = {},
+            onTipoChange = {},
+            onNivelChange = {},
+            onSubmit = {}
+        )
     }
 }
