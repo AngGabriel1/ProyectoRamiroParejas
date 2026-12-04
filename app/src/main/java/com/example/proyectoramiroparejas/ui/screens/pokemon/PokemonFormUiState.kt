@@ -10,19 +10,28 @@ data class PokemonFormUiState(
     val nombre: String = "",
     val tipo: String = "",
     val nivel: Int = 1,
-    val isLoading: Boolean = false,
+    val original: PokemonDto? = null,
+    val isInitialLoading: Boolean = false,
+    val isSaving: Boolean = false,
     val errorMessage: String? = null,
-    val fieldErrors: Map<String, String> = emptyMap(),      // "nombre", "tipo", "nivel"
-    val savedPokemonId: Int? = null,                        // != null => guardado, navegar
-    val original: PokemonDto? = null,                       // solo en edición
+    val fieldErrors: Map<String, String> = emptyMap(),
+    val savedPokemonId: Int? = null,
 ) {
-    val isEditing: Boolean get() = original != null
+    val isEditMode: Boolean get() = original != null
 
-    /** Cantidad de campos distintos al original (0 si es modo crear). */
+    val nombreModified: Boolean
+        get() = original != null && nombre.trim() != original.nombre
+
+    val tipoModified: Boolean
+        get() = original != null && tipo.trim() != original.tipo
+
+    val nivelModified: Boolean
+        get() = original != null && nivel != original.nivel
+
     val changesCount: Int
-        get() = original?.let {
-            listOf(nombre != it.nombre, tipo != it.tipo, nivel != it.nivel).count { changed -> changed }
-        } ?: 0
+        get() = listOf(nombreModified, tipoModified, nivelModified).count { it }
 
-    val hasChanges: Boolean get() = changesCount > 0
+    val hasChanges: Boolean
+        get() = if (isEditMode) changesCount > 0 else (nombre.isNotBlank() || tipo.isNotBlank() || nivel != 1)
 }
+
