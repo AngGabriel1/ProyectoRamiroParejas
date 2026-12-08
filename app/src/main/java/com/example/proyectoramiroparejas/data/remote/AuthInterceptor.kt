@@ -12,6 +12,7 @@ import okhttp3.Response
  *  - Authorization: Bearer {token}  (solo si hay sesión guardada)
  */
 class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
+
     override fun intercept(chain: Interceptor.Chain): Response {
         // OkHttp ejecuta el interceptor en un hilo de fondo, por eso runBlocking es aceptable aquí.
         val token = runBlocking { tokenManager.token.first() }
@@ -25,5 +26,6 @@ class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
         }
         return response
     }
+
 }
 
